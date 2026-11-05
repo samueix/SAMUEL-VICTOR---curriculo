@@ -225,7 +225,9 @@ export default function ProfileCard({ personalInfo, onDownloadClick }: ProfileCa
             {!imageError ? (
               <img 
                 src={personalInfo.imageUrl || "/foto_perfil/samuel.png"} 
-                alt={personalInfo.fullName}
+                alt={`Foto de perfil profissional de ${personalInfo.fullName}, especialista em Suporte e Infraestrutura de TI`}
+                width={256}
+                height={256}
                 className="w-full h-full object-cover object-top contrast-[1.02] transition-transform duration-300 hover:scale-105"
                 onError={() => setImageError(true)}
               />

@@ -1,0 +1,22 @@
+# Samuel Victor da Silva Nobre
+
+> Profissional de Tecnologia da Informação com 5 anos de experiência prática em suporte técnico N1/N2, infraestrutura de redes corporativas, telecomunicações e fibra óptica.
+
+## Sobre
+Samuel Victor atua em Fortaleza e Região (CE) no diagnóstico, atendimento e resolução ágil de incidentes de service desk, homologação e manutenção de ativos de telecom (switches gerenciáveis L2/L3, roteadores, OLTs, ONUs e modems), conectorização e fusão de fibra óptica, medições com OTDR e Power Meter, cabeamento estruturado Cat6, redes Wi-Fi empresariais (Ubiquiti UniFi UEWA) e automações com Python e IA aplicada.
+
+## Páginas e Seções Principais
+- Início & Portfólio: https://samuel-victor-da-silva-nobre.vercel.app/
+- Sobre o Profissional: https://samuel-victor-da-silva-nobre.vercel.app/#sobre
+- Trajetória & Experiência: https://samuel-victor-da-silva-nobre.vercel.app/#experiencia
+- Habilidades & Tecnologias: https://samuel-victor-da-silva-nobre.vercel.app/#habilidades
+- Projetos Técnicos: https://samuel-victor-da-silva-nobre.vercel.app/#projetos
+- Formação Acadêmica & Certificações: https://samuel-victor-da-silva-nobre.vercel.app/#certificacoes
+- Objetivos Profissionais: https://samuel-victor-da-silva-nobre.vercel.app/#objetivos
+- Contato Direto & Propostas: https://samuel-victor-da-silva-nobre.vercel.app/#contato
+
+## Contatos Oficiais
+- LinkedIn: https://www.linkedin.com/in/samuelnobree/
+- GitHub: https://github.com/samueix
+- WhatsApp: https://wa.me/5585985110225
+- E-mail: samuca.victor135@gmail.com

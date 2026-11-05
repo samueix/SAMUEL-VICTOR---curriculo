@@ -86,6 +86,28 @@ export default function AdminPanel({
     };
   }, []);
 
+  // Garante que o painel administrativo nunca seja indexado por robôs de busca
+  useEffect(() => {
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    let created = false;
+    if (!metaRobots) {
+      metaRobots = document.createElement('meta');
+      metaRobots.name = 'robots';
+      document.head.appendChild(metaRobots);
+      created = true;
+    }
+    const previousContent = metaRobots.content;
+    metaRobots.content = 'noindex, nofollow';
+
+    return () => {
+      if (created && metaRobots && metaRobots.parentNode) {
+        metaRobots.parentNode.removeChild(metaRobots);
+      } else if (metaRobots) {
+        metaRobots.content = previousContent;
+      }
+    };
+  }, []);
+
   const websiteUrl = personalInfo.websiteUrl || 'https://samuel-victor-da-silva-nobre.vercel.app/';
 
   const handleLogin = (e: React.FormEvent) => {

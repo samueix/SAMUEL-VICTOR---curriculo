@@ -231,7 +231,10 @@ export default function PrintResume({
               >
                 <img 
                   src={personalInfo.imageUrl || "/foto_perfil/samuel.png"} 
-                  alt={personalInfo.fullName}
+                  alt={`Foto 3x4 profissional de ${personalInfo.fullName}`}
+                  width={106}
+                  height={132}
+                  loading="lazy"
                   className="w-full h-full object-cover object-top"
                   style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
                 />
