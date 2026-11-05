@@ -41,13 +41,13 @@ export const experiences: Experience[] = [
     period: 'Fevereiro de 2022 – Presente',
     location: 'Maracanaú, CE',
     description: [
-      'Atendimento consultivo e resolução de chamados de suporte técnico N1 e N2 para colaboradores internos e clientes externos.',
-      'Triagem de incidentes, controle rigoroso de chamados de service desk e atualização ativa de cadastros operacionais.',
-      'Gerenciamento dinâmico de rotas de atendimento técnico em campo, maximizando a produtividade das equipes externas.',
-      'Identificação, diagnóstico e solução definitiva de anomalias em redes de computadores e equipamentos de telecomunicação.',
-      'Colaboração na reengenharia de processos operacionais e mineração de dados para fornecer insights estruturados à gerência.'
+      'Atendimento consultivo e suporte técnico N1 e N2, atuando como ponto focal de retaguarda aos técnicos em campo: orientação técnica imediata, identificação de equipamentos desconhecidos e configuração remota completa de ativos de rede durante os atendimentos.',
+      'Gestão rigorosa de SLAs e controle do ciclo de vida dos chamados (ITIL v4), assegurando prazos operacionais e redução de tempo de indisponibilidade.',
+      'Gerenciamento dinâmico de rotas para técnicos de campo, otimizando deslocamentos diários, produtividade operacional e agilidade no atendimento externo.',
+      'Identificação, diagnóstico avançado e solução definitiva de anomalias em redes de computadores, roteadores, switches gerenciáveis e equipamentos de telecomunicação.',
+      'Colaboração na reengenharia de processos operacionais e mineração de dados para fornecer insights estruturados e relatórios à gerência.'
     ],
-    skills: ['Suporte Técnico N1/N2', 'Redes de Computadores', 'Gestão de Chamados', 'ITIL v4', 'Service Desk', 'Equipamentos de Rede']
+    skills: ['Suporte Técnico N1/N2', 'Suporte ao Técnico de Campo', 'Gestão de SLA', 'Dinâmicas de Rota', 'ITIL v4', 'Redes de Computadores', 'Equipamentos de Rede']
   },
   {
     id: 'exp-2',
@@ -56,12 +56,13 @@ export const experiences: Experience[] = [
     period: 'Julho de 2021 – Fevereiro de 2022',
     location: 'Maracanaú, CE',
     description: [
-      'Atuação especializada em laboratório com foco em triagem, testes de estresse, manutenção e diagnóstico de falhas em ativos de rede.',
-      'Validação e reparo físico/lógico em roteadores, switches, modems, ONUs, OLTs e equipamentos de medição óptica (OTDR e Power Meter).',
-      'Homologação de equipamentos antes do envio para clientes, reduzindo chamados pós-instalação.',
-      'Elaboração de relatórios técnicos detalhados sobre as falhas mais recorrentes para acionar garantias de fornecedores.'
+      'Manutenção física e lógica de ativos de rede: substituição completa de carcaças danificadas, reparo de conexões e recuperação de equipamentos para retorno imediato ao estoque operacional.',
+      'Execução de testes de estresse prolongados (soak testing em bancada por dias) para monitoramento de estabilidade e detecção precisa de quedas intermitentes de conexão e pacotes.',
+      'Atualização em lote de sistemas operacionais, firmwares e ROMs de roteadores, modems e switches, padronizando versões e aplicando correções críticas de segurança.',
+      'Aferição de potência e atenuação óptica com instrumentação especializada (OTDR e Power Meter) na homologação pré-instalação de ONUs e ativos ópticos.',
+      'Elaboração de relatórios técnicos detalhados sobre as falhas mais recorrentes para acionar garantias de fornecedores e controle de qualidade.'
     ],
-    skills: ['Equipamentos de Telecomunicações', 'Instrumentação Óptica (OTDR / Power Meter)', 'Fibra Óptica Avançada', 'Diagnóstico de Hardware']
+    skills: ['Equipamentos de Telecomunicações', 'Testes de Estresse & Quedas', 'Atualização de ROM / Firmware', 'Troca de Carcaças & Hardware', 'Instrumentação Óptica (OTDR / Power Meter)', 'Diagnóstico de Hardware']
   },
   {
     id: 'exp-3',
@@ -145,23 +146,23 @@ export const skills: Skill[] = [
 export const projects: Project[] = [
   {
     title: 'Cabeamento e Rede Estruturada do Posto de Gasolina J e L',
-    description: 'Projeto e execução da infraestrutura de redes do Posto de Gasolina J e L, contemplando a conectorização e passagem de cabeamento Cat6, organização de rack principal, instalação de Wi-Fi corporativo de alta performance e montagem de canais de passagem metálicos, garantindo máxima imunidade a ruídos para os sistemas de bombas e computadores de PDV.',
-    techStack: ['Cabeamento Estruturado', 'Redes de Computadores', 'Wi-Fi Corporativo', 'Infraestrutura']
+    description: 'Projeto e implantação completa da infraestrutura de redes: cabeamento estruturado Cat6 com conectorização e organização de rack blindado contra ruídos elétricos de bombas e motores. Configuração de roteador MikroTik com divisão de VLANs dedicadas (isolando tráfego de automação das bombas, terminais de PDV e rede administrativa) e disponibilização de rede Wi-Fi corporativa com portal de cadastro para clientes (hotspot com segurança e controle de banda).',
+    techStack: ['MikroTik', 'VLANs', 'Portal de Cadastro / Hotspot', 'Cabeamento Estruturado Cat6', 'Wi-Fi Corporativo', 'Organização de Rack']
   },
   {
     title: 'Sistema de Monitoramento de CTO em Python',
-    description: 'Aplicação desenvolvida para otimizar o monitoramento técnico de caixas de terminação óptica (CTO), garantindo rápida identificação de quedas de potência e incidentes em tempo hábil.',
-    techStack: ['Python', 'PyQt6', 'APIs', 'Monitoramento']
+    description: 'Automação desenvolvida em Python para agilizar o trabalho crítico e de risco dos técnicos de campo em altura no poste, reduzindo a exposição a perigos e ao calor intenso. Eliminou o fluxo manual demorado de consulta no sistema, integrando-se diretamente à controladora para extrair dados em tempo real, reduzindo o tempo de validação e atendimento em 90%.',
+    techStack: ['Python', 'PyQt6', 'APIs de Controladora', 'Redução de 90% no Tempo', 'Operação em Campo', 'Monitoramento FTTH']
   },
   {
     title: 'Sistema Web para Gestão Financeira',
-    description: 'Plataforma web intuitiva desenvolvida para controle eficiente de orçamentos, receitas e despesas com relatórios analíticos dinâmicos.',
-    techStack: ['HTML', 'CSS', 'JavaScript', 'Google Sheets', 'Apps Script']
+    description: 'Plataforma web intuitiva desenvolvida para controle centralizado de despesas e receitas. Integrada diretamente a uma planilha simples do Google Sheets através de Google Apps Script, mantendo os registros financeiros atualizados em tempo real no celular e no desktop de forma prática.',
+    techStack: ['HTML5 / CSS3', 'JavaScript', 'Google Sheets', 'Google Apps Script', 'Controle Financeiro']
   },
   {
     title: 'Desenvolvimento de Bots para Telegram',
-    description: 'Criação de bots automatizados integrados à Telegram Bot API para notificações de status de infraestrutura em tempo real e facilitação de chamados técnicos.',
-    techStack: ['Python', 'Telegram Bot API', 'Automação']
+    description: 'Solução de monitoramento proativo integrada ao MikroTik e Telegram Bot API: monitora em tempo real a conectividade dos dispositivos da rede e dispara notificações imediatas no celular sempre que algum equipamento fica offline (queda) ou volta a responder (restabelecimento), permitindo rápido acesso e visualização ágil.',
+    techStack: ['Telegram Bot API', 'MikroTik Scripts', 'Python', 'Monitoramento UP/DOWN', 'Alertas em Tempo Real']
   },
   {
     title: 'Ferramentas Internas para Automação',

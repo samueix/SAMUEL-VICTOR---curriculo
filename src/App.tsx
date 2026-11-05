@@ -99,16 +99,11 @@ export default function App() {
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        const hasOldFreelancerLocation = parsed.some((e: any) => e.id === 'exp-3' && e.location.includes('Maracanaú'));
-        if (hasOldFreelancerLocation) {
-          const migrated = parsed.map((e: any) => {
-            if (e.id === 'exp-3') {
-              return { ...e, location: 'Fortaleza e Região – CE (Presencial / Híbrido)' };
-            }
-            return e;
-          });
-          localStorage.setItem('experiences', JSON.stringify(migrated));
-          return migrated;
+        const hasUpdatedExp1 = parsed.some((e: any) => e.id === 'exp-1' && e.skills?.includes('Suporte ao Técnico de Campo'));
+        const hasUpdatedExp2 = parsed.some((e: any) => e.id === 'exp-2' && e.skills?.includes('Testes de Estresse & Quedas'));
+        if (!hasUpdatedExp1 || !hasUpdatedExp2) {
+          localStorage.setItem('experiences', JSON.stringify(defaultExperiences));
+          return defaultExperiences;
         }
         return parsed;
       } catch (e) {
@@ -146,14 +141,11 @@ export default function App() {
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        const hasGasStationProject = parsed.some((p: any) => p.title.includes('Posto de Gasolina J e L'));
-        if (!hasGasStationProject) {
-          const gasStationProject = defaultProjects.find(p => p.title.includes('Posto de Gasolina J e L'));
-          if (gasStationProject) {
-            const migrated = [gasStationProject, ...parsed];
-            localStorage.setItem('projects', JSON.stringify(migrated));
-            return migrated;
-          }
+        const hasVlanProject = parsed.some((p: any) => p.techStack?.includes('VLANs') || p.description?.includes('VLANs'));
+        const has90Percent = parsed.some((p: any) => p.description?.includes('90%'));
+        if (!hasVlanProject || !has90Percent) {
+          localStorage.setItem('projects', JSON.stringify(defaultProjects));
+          return defaultProjects;
         }
         return parsed;
       } catch (e) {
