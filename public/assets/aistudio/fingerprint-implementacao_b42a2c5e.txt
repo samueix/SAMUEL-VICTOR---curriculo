@@ -1,0 +1,173 @@
+﻿INSTRUCOES PARA IMPLEMENTAR FINGERPRINT.COM NO REPO samueix/SAMUEL-VICTOR---curriculo
+
+OBJETIVO
+- Separar visitantes usando Fingerprint (visitorId/requestId).
+- NAO alterar api/_config.js.
+- NAO remover/alterar chaves do Telegram.
+
+ARQUIVOS A CRIAR/EDITAR
+1) package.json (editar)
+2) .env.example (editar)
+3) src/vite-env.d.ts (criar)
+4) src/components/FingerprintBridge.tsx (criar)
+5) src/main.tsx (substituir)
+6) src/lib/track.ts (editar)
+7) api/notify.js (editar)
+
+------------------------------------------------------------
+1) package.json
+- Em "dependencies", adicionar:
+  "@fingerprint/react": "^3.0.0"
+
+------------------------------------------------------------
+2) .env.example
+- Acrescentar ao final:
+
+# VITE_FINGERPRINT_PUBLIC_API_KEY: Chave publica do Fingerprint (opcional, para separar visitantes).
+# Crie em https://dashboard.fingerprint.com e use a Public API Key.
+VITE_FINGERPRINT_PUBLIC_API_KEY="YOUR_FINGERPRINT_PUBLIC_API_KEY"
+
+------------------------------------------------------------
+3) src/vite-env.d.ts (CRIAR)
+Conteudo:
+
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_FINGERPRINT_PUBLIC_API_KEY?: string;
+  readonly GEMINI_API_KEY?: string;
+  readonly APP_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
+------------------------------------------------------------
+4) src/components/FingerprintBridge.tsx (CRIAR)
+Conteudo:
+
+import { useEffect } from 'react';
+import { useVisitorData } from '@fingerprint/react';
+import { setFingerprintVisitor } from '../lib/track';
+
+export default function FingerprintBridge() {
+  const { data } = useVisitorData({ extendedResult: false }, { immediate: true });
+
+  useEffect(() => {
+    const visitorId = (data as any)?.visitor_id || (data as any)?.visitorId;
+    const requestId = (data as any)?.request_id || (data as any)?.requestId || '';
+    if (visitorId) {
+      setFingerprintVisitor(String(visitorId), String(requestId));
+    }
+  }, [data]);
+
+  return null;
+}
+
+------------------------------------------------------------
+5) src/main.tsx (SUBSTITUIR TODO O ARQUIVO)
+Conteudo:
+
+import {StrictMode} from 'react';
+import {createRoot} from 'react-dom/client';
+import {FingerprintProvider} from '@fingerprint/react';
+import App from './App.tsx';
+import FingerprintBridge from './components/FingerprintBridge.tsx';
+import './index.css';
+
+const fpApiKey = import.meta.env.VITE_FINGERPRINT_PUBLIC_API_KEY;
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    {fpApiKey ? (
+      <FingerprintProvider apiKey={fpApiKey} scriptUrlPattern="https://api.fpjs.io/v4/loader_v{loaderVersion}.js?apiKey={apiKey}&region=us&endpoint=https://api.fpjs.io">
+        <FingerprintBridge />
+        <App />
+      </FingerprintProvider>
+    ) : (
+      <App />
+    )}
+  </StrictMode>,
+);
+
+------------------------------------------------------------
+6) src/lib/track.ts (EDITAR)
+
+6.1) Adicionar estado (perto dos outros lets, apos viewedSections):
+let fingerprintVisitorId = '';
+let fingerprintRequestId = '';
+
+6.2) Adicionar e exportar estas funcoes (pode ser apos getSessionId):
+
+export function setFingerprintVisitor(visitorId: string, requestId = '') {
+  if (typeof visitorId !== 'string') return;
+  const cleanVisitorId = visitorId.trim().slice(0, 100);
+  const cleanRequestId = typeof requestId === 'string' ? requestId.trim().slice(0, 100) : '';
+  if (!cleanVisitorId || cleanVisitorId === fingerprintVisitorId) return;
+  fingerprintVisitorId = cleanVisitorId;
+  fingerprintRequestId = cleanRequestId;
+  try {
+    sessionStorage.setItem('fp_vid', fingerprintVisitorId);
+    if (fingerprintRequestId) sessionStorage.setItem('fp_rid', fingerprintRequestId);
+  } catch {
+    // silencioso
+  }
+}
+
+function getFingerprintVisitor() {
+  if (fingerprintVisitorId) {
+    return { visitorId: fingerprintVisitorId, requestId: fingerprintRequestId };
+  }
+  try {
+    fingerprintVisitorId = (sessionStorage.getItem('fp_vid') || '').slice(0, 100);
+    fingerprintRequestId = (sessionStorage.getItem('fp_rid') || '').slice(0, 100);
+  } catch {
+    // silencioso
+  }
+  return { visitorId: fingerprintVisitorId, requestId: fingerprintRequestId };
+}
+
+6.3) Em buildBasePayload(event), antes do "return {", obter fp:
+  const fp = getFingerprintVisitor();
+
+E incluir no objeto retornado (logo apos sid):
+    visitorId: fp.visitorId,
+    requestId: fp.requestId,
+
+------------------------------------------------------------
+7) api/notify.js (EDITAR)
+
+7.1) Apos sanitizar sid, adicionar:
+    const visitorId = cleanString(body.visitorId, 100);
+    const requestId = cleanString(body.requestId, 100);
+
+7.2) No record, incluir apos sid:
+      visitorId,
+      requestId,
+
+7.3) Em formatTelegramMessage(reg):
+- No bloco de recado_empresa, antes da linha da Pagina, adicionar:
+    if (reg.visitorId) lines.push(🆔 Visitor ID (Fingerprint): );
+- Nos eventos normais, antes do bloco de resumo_visita (ou perto do fim), adicionar:
+  if (reg.visitorId) {
+    lines.push(🆔 Visitor ID (Fingerprint): );
+  }
+  if (reg.sid) {
+    lines.push(🔖 Sessao: );
+  }
+
+------------------------------------------------------------
+VALIDACAO
+- Rodar: npm install
+- Rodar: npm run build (deve passar)
+- Sem VITE_FINGERPRINT_PUBLIC_API_KEY, o site deve funcionar igual antes.
+- NAO alterar api/_config.js.
+
+CONFIGURACAO DEPOIS DO DEPLOY (Vercel)
+- Criar Public API Key em https://dashboard.fingerprint.com
+- Adicionar env na Vercel: VITE_FINGERPRINT_PUBLIC_API_KEY=<sua_public_api_key>
+- Fazer redeploy/build.
+
+OBSERVACAO
+- visitorId ajuda a separar visitantes, mas nao e 100% infalivel (privado, troca de browser/dispositivo).

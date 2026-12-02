@@ -33,6 +33,8 @@ let resumoEnviado = false;
 let visibleSeconds = 0;
 let maxScrollPercentage = 0;
 const viewedSections = new Set<string>();
+let fingerprintVisitorId = '';
+let fingerprintRequestId = '';
 
 const TRACKED_SECTIONS = [
   'sobre',
@@ -56,6 +58,34 @@ function getSessionId(): string {
   } catch {
     return 'anon';
   }
+}
+
+export function setFingerprintVisitor(visitorId: string, requestId = '') {
+  if (typeof visitorId !== 'string') return;
+  const cleanVisitorId = visitorId.trim().slice(0, 100);
+  const cleanRequestId = typeof requestId === 'string' ? requestId.trim().slice(0, 100) : '';
+  if (!cleanVisitorId || cleanVisitorId === fingerprintVisitorId) return;
+  fingerprintVisitorId = cleanVisitorId;
+  fingerprintRequestId = cleanRequestId;
+  try {
+    sessionStorage.setItem('fp_vid', fingerprintVisitorId);
+    if (fingerprintRequestId) sessionStorage.setItem('fp_rid', fingerprintRequestId);
+  } catch {
+    // silencioso
+  }
+}
+
+function getFingerprintVisitor() {
+  if (fingerprintVisitorId) {
+    return { visitorId: fingerprintVisitorId, requestId: fingerprintRequestId };
+  }
+  try {
+    fingerprintVisitorId = (sessionStorage.getItem('fp_vid') || '').slice(0, 100);
+    fingerprintRequestId = (sessionStorage.getItem('fp_rid') || '').slice(0, 100);
+  } catch {
+    // silencioso
+  }
+  return { visitorId: fingerprintVisitorId, requestId: fingerprintRequestId };
 }
 
 export function checkAndUpdateOwnerMode(): boolean {
@@ -244,9 +274,13 @@ function buildBasePayload(event: TrackEventType) {
     conexaoVelocidade = (navigator as any).connection?.downlink ? `${(navigator as any).connection.downlink} Mbps` : '';
   }
 
+  const fp = getFingerprintVisitor();
+
   return {
     event,
     sid: getSessionId(),
+    visitorId: fp.visitorId,
+    requestId: fp.requestId,
     ref,
     utm,
     referrer: getReferrerDomain(),

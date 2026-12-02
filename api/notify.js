@@ -103,6 +103,7 @@ function formatTelegramMessage(reg) {
     if (reg.resolucao) lines.push(`🖥️ Tela: ${reg.resolucao} (${reg.orientacao || 'Paisagem'})`);
     lines.push(`🌐 Idioma e Fuso: ${reg.idiomas || reg.lang || 'N/A'} | ${reg.tz || 'N/A'}`);
     if (reg.conn) lines.push(`📶 Conexão: ${reg.conn}${reg.conexaoVelocidade ? ` (~${reg.conexaoVelocidade})` : ''}`);
+    if (reg.visitorId) lines.push(`🆔 Visitor ID (Fingerprint): ${reg.visitorId}`);
     lines.push(`🔗 Página: ${reg.path || '/'}`);
     return lines.join('\n');
   }
@@ -142,6 +143,12 @@ function formatTelegramMessage(reg) {
   if (reg.tema) {
     const temaDesc = reg.tema === 'escuro' ? '🌙 Escuro' : (reg.tema === 'claro' ? '☀️ Claro' : reg.tema);
     lines.push(`🎨 Tema: ${temaDesc}`);
+  }
+  if (reg.visitorId) {
+    lines.push(`🆔 Visitor ID (Fingerprint): ${reg.visitorId}`);
+  }
+  if (reg.sid) {
+    lines.push(`🔖 Sessão: ${reg.sid}`);
   }
   if (reg.event === 'resumo_visita') {
     lines.push(`⏱️ Duração: ${reg.duracaoS} segundos`);
@@ -299,6 +306,8 @@ export default async function handler(req, res) {
       res.statusCode = 204;
       return res.end();
     }
+    const visitorId = cleanString(body.visitorId, 100);
+    const requestId = cleanString(body.requestId, 100);
 
     // 5. Deduplicação com janela de tempo: 3s para recados de empresas, 15s para cliques/acessos
     const dedupeKey = `${sid}:${event}`;
@@ -430,6 +439,8 @@ export default async function handler(req, res) {
       quandoFortaleza,
       event,
       sid,
+      visitorId,
+      requestId,
       ref,
       utm,
       referrer,
